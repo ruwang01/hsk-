@@ -6,7 +6,7 @@ export function connectNavigation(onView) {
     analysis: ['全文分析', '粘贴文字或上传文档，查看 HSK 等级、占比与词数分布。'],
     lookup: ['单词查询', '按原词表查询词语的 HSK 等级。'],
     vocabulary: ['等级词表', '选择等级浏览全部词语，并导出 TXT 或 Excel。'],
-    similar: ['相近词查询', '按等级查找近义、反义、同类别、一般关联和同语素词。'],
+    similar: ['相近词查询', '按等级查找近义、反义、同语素词，并用类别和字形联想补充候选。'],
   };
   function show(name) {
     if (!tabs.includes(name)) name = 'analysis';

@@ -1,9 +1,10 @@
 export const relationLabels = {
   near: '近义',
   opposite: '反义',
-  category: '同类别',
-  related: '一般关联',
   morpheme: '同语素',
+  related: '一般关联',
+  category: '同类别',
+  character: '同字词',
 };
 
 export function createRelationIndex(groups, levels) {
@@ -28,6 +29,14 @@ export function createRelationIndex(groups, levels) {
       for (const a of group.words) for (const b of group.words) connect(a, b, group);
     }
   }
+  index.characters = new Map();
+  for (const word of levels.keys()) {
+    for (const character of new Set(word)) {
+      if (!/[\p{L}\p{N}]/u.test(character)) continue;
+      if (!index.characters.has(character)) index.characters.set(character, new Set());
+      index.characters.get(character).add(word);
+    }
+  }
   return index;
 }
 
@@ -36,7 +45,18 @@ export function searchRelations(index, levels, { word, targetLevels, relations, 
   const selectedLevels = new Set(targetLevels);
   const selectedRelations = new Set(relations);
   const candidates = [];
-  for (const [candidate, evidence] of index.get(word) ?? []) {
+  const neighbors = new Map(index.get(word) ?? []);
+  if (selectedRelations.has('character')) {
+    for (const character of new Set(word)) {
+      for (const candidate of index.characters?.get(character) ?? []) {
+        const existing = neighbors.get(candidate) ?? new Map();
+        const evidence = new Map(existing);
+        if (!evidence.has('character')) evidence.set('character', `共享汉字“${character}”，可作字形联想，需结合词义核对`);
+        neighbors.set(candidate, evidence);
+      }
+    }
+  }
+  for (const [candidate, evidence] of neighbors) {
     const level = levels.get(candidate);
     if (exclude.has(candidate) || !selectedLevels.has(level)) continue;
     const matches = [...evidence].filter(([type]) => selectedRelations.has(type));
@@ -44,8 +64,8 @@ export function searchRelations(index, levels, { word, targetLevels, relations, 
   }
   const priority = Object.keys(relationLabels);
   candidates.sort((a, b) =>
-    Number(b.level === sourceLevel) - Number(a.level === sourceLevel) ||
     Math.min(...a.matches.map(([key]) => priority.indexOf(key))) - Math.min(...b.matches.map(([key]) => priority.indexOf(key))) ||
+    Number(b.level === sourceLevel) - Number(a.level === sourceLevel) ||
     b.matches.length - a.matches.length ||
     b.level - a.level ||
     a.word.localeCompare(b.word, 'zh-CN'));
@@ -97,7 +117,7 @@ export function connectSimilar(levelBadge) {
         if (!response.ok) throw new Error('关系词库加载失败，请重试。');
         const data = await response.json();
         index = createRelationIndex(data.groups, levels);
-        $('similar-coverage').textContent = `关系词库初版 · ${index.size.toLocaleString('zh-CN')} 个词已有配对 · 候选等级来自原词表`;
+        $('similar-coverage').textContent = `语义关系覆盖 ${index.size.toLocaleString('zh-CN')} 个词 · 同字词作为补充 · 候选等级来自原词表`;
         return index;
       }).catch(error => { loading = null; throw error; });
     }

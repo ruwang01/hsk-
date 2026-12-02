@@ -165,7 +165,7 @@
           </fieldset>
           <fieldset class="similar-fieldset">
             <legend>词语关系（可多选）</legend>
-            <div class="similar-options"><label class="check-option"><input type="checkbox" name="relation" value="near" checked><span>近义</span></label><label class="check-option"><input type="checkbox" name="relation" value="opposite" checked><span>反义</span></label><label class="check-option"><input type="checkbox" name="relation" value="category" checked><span>同类别</span></label><label class="check-option"><input type="checkbox" name="relation" value="related" checked><span>一般关联</span></label><label class="check-option"><input type="checkbox" name="relation" value="morpheme" checked><span>同语素</span></label></div>
+            <div class="similar-options"><label class="check-option"><input type="checkbox" name="relation" value="near" checked><span>近义</span></label><label class="check-option"><input type="checkbox" name="relation" value="opposite" checked><span>反义</span></label><label class="check-option"><input type="checkbox" name="relation" value="category" checked><span>同类别</span></label><label class="check-option"><input type="checkbox" name="relation" value="related" checked><span>一般关联</span></label><label class="check-option"><input type="checkbox" name="relation" value="character" checked><span>同字词</span></label><label class="check-option"><input type="checkbox" name="relation" value="morpheme" checked><span>同语素</span></label></div>
           </fieldset>
           <label class="field" for="similar-excluded">另外排除的词 <span>可选，用空格或逗号分隔</span></label>
           <input id="similar-excluded" type="text" maxlength="500" placeholder="输入已使用的选项词">
@@ -173,8 +173,8 @@
         </form>
       </section>
       <section class="similar-output" aria-label="相近词查询结果">
-        <p id="similar-coverage" class="fine">关系词库初版 · 尚未建立配对的词会提示未收录</p>
-        <p class="fine">近义关系按部分义项整理，选词时请结合原句核对搭配。</p>
+        <p id="similar-coverage" class="fine">近义、反义、同语素优先；同类别、一般关联和同字词提供补充</p>
+        <p class="fine">近义关系按部分义项整理。同字词只表示共享汉字，选词时请结合原句核对词义和搭配。</p>
         <p id="similar-message" class="similar-message" aria-live="polite">输入词语并选择目标等级，查看候选词。</p>
         <div id="similar-results" class="similar-results"></div>
       </section>
