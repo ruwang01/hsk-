@@ -13,23 +13,28 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="HSK 词语工作台首页"><span class="brand-mark">词</span> HSK 词语工作台</a>
+      <div class="topbar-brand"><button class="quiet sidebar-toggle" id="sidebar-toggle" type="button" aria-label="收起功能侧栏" aria-expanded="true" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+      <a class="brand" href="./" aria-label="HSK 词语工作台首页"><span class="brand-mark">词</span> HSK 词语工作台</a></div>
     </div>
   </header>
-  <main>
+
+  <aside id="sidebar" class="sidebar" aria-label="功能侧栏">
+    <nav aria-label="功能">
+      <button class="tab" id="analysis-tab" type="button" aria-label="全文分析" title="全文分析" aria-pressed="false" aria-controls="analysis-view"><span class="nav-icon" aria-hidden="true">析</span><span class="nav-label">全文分析</span></button>
+      <button class="tab" id="lookup-tab" type="button" aria-label="单词查询" title="单词查询" aria-pressed="false" aria-controls="lookup-view"><span class="nav-icon" aria-hidden="true">查</span><span class="nav-label">单词查询</span></button>
+      <button class="tab" id="vocabulary-tab" type="button" aria-label="等级词表" title="等级词表" aria-pressed="false" aria-controls="vocabulary-view"><span class="nav-icon" aria-hidden="true">级</span><span class="nav-label">等级词表</span></button>
+      <button class="tab" id="similar-tab" type="button" aria-label="相近词查询" title="相近词查询" aria-pressed="false" aria-controls="similar-view"><span class="nav-icon" aria-hidden="true">近</span><span class="nav-label">相近词查询</span></button>
+    </nav>
+  </aside>
+  <main id="workbench">
     <section class="intro">
       <div>
-        <h1>读懂文本的词语等级</h1>
-        <p>粘贴中文文本按 HSK 等级标色，点击词语查看等级。</p>
+        <h1 id="workspace-title">全文分析</h1>
+        <p id="workspace-description">粘贴文字或上传文档，查看 HSK 等级、占比与词数分布。</p>
       </div>
       <div class="source"><span class="source-icon" aria-hidden="true">册</span><div><strong>HSK 等级词表</strong><span id="source-count">1–6 级</span></div></div>
     </section>
 
-    <nav class="tabs" aria-label="工具">
-      <button class="tab active" id="analysis-tab" type="button" aria-pressed="true" aria-controls="analysis-view">全文分析</button>
-      <button class="tab" id="lookup-tab" type="button" aria-pressed="false" aria-controls="lookup-view">单词查询</button>
-      <button class="tab" id="vocabulary-tab" type="button" aria-pressed="false" aria-controls="vocabulary-view">等级词表</button>
-    </nav>
 
     <section class="workspace" id="analysis-view" aria-label="全文分析">
       <section class="panel editor">
@@ -127,6 +132,52 @@
       </div>
       <p class="export-status" id="vocabulary-export-status" aria-live="polite"></p>
       <ul class="vocabulary-list" id="vocabulary-list" aria-label="当前等级的词语"></ul>
+    </section>
+
+
+    <section id="similar-view" class="similar-view" aria-label="相近词查询" hidden>
+      <section class="panel similar-search">
+        <form id="similar-form">
+          <div class="similar-query-row">
+            <div class="similar-query-field">
+              <label class="field" for="similar-word">输入词语</label>
+              <input id="similar-word" type="text" maxlength="60" placeholder="例如：传承、场地、运动会" required autocomplete="off">
+            </div>
+            <div>
+              <label class="field" for="similar-source">输入词等级</label>
+              <select id="similar-source">
+                <option value="">自动识别</option>
+                <option value="1">1 级</option><option value="2">2 级</option><option value="3">3 级</option><option value="4">4 级</option><option value="5">5 级</option><option value="6">6 级</option>
+              </select>
+            </div>
+            <button id="similar-submit" class="primary" type="submit" disabled>查询相近词</button>
+          </div>
+          <p id="similar-detected" class="fine source-detected" aria-live="polite"></p>
+          <fieldset class="similar-fieldset">
+            <legend>目标等级（可多选）</legend>
+            <div class="similar-options"><label class="check-option"><input type="checkbox" name="target-level" value="1"><span>1 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="2"><span>2 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="3"><span>3 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="4"><span>4 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="5" checked><span>5 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="6" checked><span>6 级</span></label></div>
+            <div class="similar-shortcuts">
+              <button class="quiet small" id="similar-same" type="button">同级</button>
+              <button class="quiet small" id="similar-lower" type="button">低一级</button>
+              <button class="quiet small" id="similar-both" type="button">同级＋低一级</button>
+              <button class="quiet small" id="similar-all" type="button">全部等级</button>
+            </div>
+          </fieldset>
+          <fieldset class="similar-fieldset">
+            <legend>词语关系（可多选）</legend>
+            <div class="similar-options"><label class="check-option"><input type="checkbox" name="relation" value="near" checked><span>近义</span></label><label class="check-option"><input type="checkbox" name="relation" value="opposite" checked><span>反义</span></label><label class="check-option"><input type="checkbox" name="relation" value="category" checked><span>同类别</span></label><label class="check-option"><input type="checkbox" name="relation" value="related" checked><span>一般关联</span></label><label class="check-option"><input type="checkbox" name="relation" value="morpheme" checked><span>同语素</span></label></div>
+          </fieldset>
+          <label class="field" for="similar-excluded">另外排除的词 <span>可选，用空格或逗号分隔</span></label>
+          <input id="similar-excluded" type="text" maxlength="500" placeholder="输入已使用的选项词">
+          <p class="fine similar-help">自动排除原词。勾选多种关系时，匹配其中任意一种即可显示。</p>
+        </form>
+      </section>
+      <section class="similar-output" aria-label="相近词查询结果">
+        <p id="similar-coverage" class="fine">关系词库初版 · 尚未建立配对的词会提示未收录</p>
+        <p class="fine">近义关系按部分义项整理，选词时请结合原句核对搭配。</p>
+        <p id="similar-message" class="similar-message" aria-live="polite">输入词语并选择目标等级，查看候选词。</p>
+        <div id="similar-results" class="similar-results"></div>
+      </section>
     </section>
 
     <footer><span>词表来源 · HSKDictionary0830.xlsx</span><span>查词和分词在浏览器内完成</span></footer>

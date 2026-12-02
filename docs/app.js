@@ -2,9 +2,12 @@ import { createSegmenter } from './segment.js';
 import { connectVocabulary } from './vocabulary.js';
 import { readDocument, PREVIEW_CHARS } from './documents.js';
 import { renderLevelStatistics } from './statistics.js';
+import { connectSimilar } from './similar.js';
+import { connectNavigation } from './navigation.js';
 
 const $ = id => document.getElementById(id);
 const vocabulary = connectVocabulary(levelText, badge);
+const similar = connectSimilar(badge);
 const input = $('input');
 const reading = $('reading');
 const EXAMPLE = '昨天，我和朋友一起去图书馆。我们准备了一些资料，打算讨论一个有趣的问题。\n\n下午突然下雨了，我们决定留下来继续学习。';
@@ -210,18 +213,9 @@ function selectToken(button, token) {
 }
 
 function view(name) {
-  for (const tab of ['analysis', 'lookup', 'vocabulary']) {
-    const active = name === tab;
-    $(`${tab}-view`).hidden = !active;
-    $(`${tab}-tab`).classList.toggle('active', active);
-    $(`${tab}-tab`).setAttribute('aria-pressed', String(active));
-  }
   if (name === 'lookup') $('word').focus();
 }
 
-$('analysis-tab').addEventListener('click', () => view('analysis'));
-$('lookup-tab').addEventListener('click', () => view('lookup'));
-$('vocabulary-tab').addEventListener('click', () => view('vocabulary'));
 input.addEventListener('input', updateInput);
 $('document-file').addEventListener('change', event => {
   const file = event.target.files[0];
@@ -261,6 +255,7 @@ $('lookup-form').addEventListener('submit', event => {
 });
 
 renderLegend();
+connectNavigation(view);
 try {
   const response = await fetch('./hsk.json');
   if (!response.ok) throw new Error('词表读取失败');
@@ -270,6 +265,7 @@ try {
   $('lookup-submit').disabled = false;
   $('document-file').disabled = false;
   vocabulary.setDictionary(levels);
+  similar.setDictionary(levels);
   updateInput();
 } catch {
   $('source-count').textContent = '词表加载失败';
