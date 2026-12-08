@@ -1,3 +1,4 @@
+import { HSK_LEVELS, levelLabel } from './levels.js';
 export const relationLabels = {
   near: '近义',
   opposite: '反义',
@@ -103,7 +104,7 @@ export function connectSimilar(levelBadge) {
   function syncSource() {
     const word = query.value.trim();
     const level = levels?.get(word);
-    $('similar-detected').textContent = word ? level ? `词表等级 · HSK ${level} 级` : '词表未收录该词，可手动选择输入等级。' : '';
+    $('similar-detected').textContent = word ? level ? `词表等级 · ${levelLabel(level)}` : '词表未收录该词，可手动选择输入等级。' : '';
     if (!selectedManually && sourceLevel()) {
       const n = sourceLevel();
       setTargetLevels([n, n - 1].filter(value => value >= 1));
@@ -219,7 +220,7 @@ export function connectSimilar(levelBadge) {
         message.textContent = '1 级词没有更低一级，当前等级选择已保留。';
         return;
       }
-      const values = mode === 'all' ? [1, 2, 3, 4, 5, 6] :
+      const values = mode === 'all' ? HSK_LEVELS :
         mode === 'same' ? [n] : mode === 'lower' ? [n - 1] : [n, n - 1].filter(level => level >= 1);
       setTargetLevels(values);
       selectedManually = true;

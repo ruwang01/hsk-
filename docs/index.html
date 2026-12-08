@@ -32,7 +32,7 @@
         <h1 id="workspace-title">全文分析</h1>
         <p id="workspace-description">粘贴文字或上传文档，查看 HSK 等级、占比与词数分布。</p>
       </div>
-      <div class="source"><span class="source-icon" aria-hidden="true">册</span><div><strong>HSK 等级词表</strong><span id="source-count">1–6 级</span></div></div>
+      <div class="source"><span class="source-icon" aria-hidden="true">册</span><div><strong>HSK 等级词表</strong><span id="source-count">1–6、7–9 级</span></div></div>
     </section>
 
 
@@ -122,7 +122,7 @@
             <option value="3">3 级</option>
             <option value="4">4 级</option>
             <option value="5">5 级</option>
-            <option value="6">6 级</option>
+            <option value="6">6 级</option><option value="7">7–9 级</option>
           </select>
           <div class="actions" aria-label="导出当前词表">
             <button class="quiet small" id="vocabulary-txt" type="button" disabled>导出 TXT</button>
@@ -147,7 +147,7 @@
               <label class="field" for="similar-source">输入词等级</label>
               <select id="similar-source">
                 <option value="">自动识别</option>
-                <option value="1">1 级</option><option value="2">2 级</option><option value="3">3 级</option><option value="4">4 级</option><option value="5">5 级</option><option value="6">6 级</option>
+                <option value="1">1 级</option><option value="2">2 级</option><option value="3">3 级</option><option value="4">4 级</option><option value="5">5 级</option><option value="6">6 级</option><option value="7">7–9 级</option>
               </select>
             </div>
             <button id="similar-submit" class="primary" type="submit" disabled>查询相近词</button>
@@ -155,7 +155,7 @@
           <p id="similar-detected" class="fine source-detected" aria-live="polite"></p>
           <fieldset class="similar-fieldset">
             <legend>目标等级（可多选）</legend>
-            <div class="similar-options"><label class="check-option"><input type="checkbox" name="target-level" value="1"><span>1 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="2"><span>2 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="3"><span>3 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="4"><span>4 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="5" checked><span>5 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="6" checked><span>6 级</span></label></div>
+            <div class="similar-options"><label class="check-option"><input type="checkbox" name="target-level" value="1"><span>1 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="2"><span>2 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="3"><span>3 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="4"><span>4 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="5" checked><span>5 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="6" checked><span>6 级</span></label><label class="check-option"><input type="checkbox" name="target-level" value="7"><span>7–9 级</span></label></div>
             <div class="similar-shortcuts">
               <button class="quiet small" id="similar-same" type="button">同级</button>
               <button class="quiet small" id="similar-lower" type="button">低一级</button>
@@ -180,7 +180,8 @@
       </section>
     </section>
 
-    <footer><span>词表来源 · HSKDictionary0830.xlsx</span><span>查词和分词在浏览器内完成</span></footer>
+    <p class="fine source-policy">七至九级按原大纲合列为 7–9 级。多义、异读词合并同一词形，文本分析按已收录最低等级标注。</p>
+    <footer><span>词表来源 · HSKDictionary0830.xlsx ＋ 新HSK词汇大纲.xlsx</span><span>查词和分词在浏览器内完成</span></footer>
   </main>
 </body>
 </html>

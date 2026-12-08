@@ -1,3 +1,4 @@
+import { HSK_LEVELS, levelName, levelLabel } from './levels.js';
 import { createSegmenter } from './segment.js';
 import { connectVocabulary } from './vocabulary.js';
 import { readDocument, PREVIEW_CHARS } from './documents.js';
@@ -30,12 +31,12 @@ function node(tag, className, text) {
 }
 
 function levelText(level) {
-  return level ? `HSK ${level} 级` : '未收录';
+  return levelLabel(level);
 }
 
 function badge(level, compact = false) {
   return node('span', `badge level-${level ?? 'unknown'}`,
-    compact && level ? `${level} 级` : levelText(level));
+    compact && level ? `${levelName(level)} 级` : levelText(level));
 }
 
 
@@ -118,7 +119,7 @@ function clearResult(message = '分级结果将在这里显示') {
 function renderLegend(counts) {
   const legend = $('legend');
   legend.replaceChildren();
-  for (const level of [1, 2, 3, 4, 5, 6, null]) {
+  for (const level of [...HSK_LEVELS, null]) {
     const item = badge(level, true);
     if (counts) item.textContent += ` · ${counts.get(level) ?? 0}`;
     legend.append(item);
@@ -261,7 +262,7 @@ try {
   if (!response.ok) throw new Error('词表读取失败');
   const data = await response.json();
   levels = new Map(Object.entries(data).map(([word, entries]) => [word, entries[0]]));
-  $('source-count').textContent = `1–6 级 · ${levels.size.toLocaleString('zh-CN')} 词`;
+  $('source-count').textContent = `1–6、7–9 级 · ${levels.size.toLocaleString('zh-CN')} 词`;
   $('lookup-submit').disabled = false;
   $('document-file').disabled = false;
   vocabulary.setDictionary(levels);

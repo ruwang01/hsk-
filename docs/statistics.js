@@ -1,3 +1,4 @@
+import { HSK_LEVELS, levelName } from './levels.js';
 export function renderLevelStatistics(counts, total = 0, isPreview = false) {
   const panel = document.getElementById('level-statistics');
   const chart = document.getElementById('level-chart');
@@ -7,7 +8,7 @@ export function renderLevelStatistics(counts, total = 0, isPreview = false) {
   chart.replaceChildren();
   if (!total) return;
 
-  const levels = [1, 2, 3, 4, 5, 6, null];
+  const levels = [...HSK_LEVELS, null];
   const max = Math.max(...levels.map(level => counts.get(level) ?? 0));
   const columns = document.createDocumentFragment();
   for (const level of levels) {
@@ -26,7 +27,7 @@ export function renderLevelStatistics(counts, total = 0, isPreview = false) {
     track.append(bar);
     const name = document.createElement('span');
     name.className = 'chart-name';
-    name.textContent = level ? `${level} 级` : '未收录';
+    name.textContent = level ? `${levelName(level)} 级` : '未收录';
     const share = document.createElement('span');
     share.className = 'chart-share';
     share.textContent = percent > 0 && percent < 0.05 ? '<0.1%' : `${percent.toFixed(1)}%`;

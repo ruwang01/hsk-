@@ -1,3 +1,4 @@
+import { levelName } from './levels.js';
 const spreadsheet = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const packageRelationships = 'http://schemas.openxmlformats.org/package/2006/relationships';
 const documentRelationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -14,7 +15,7 @@ function table(rows, includeCount) {
   const headers = ['词语', 'HSK 等级'];
   if (includeCount) headers.push('出现次数');
   return [headers, ...rows.map(({ word, level, count }) => {
-    const values = [word, level ?? '未收录'];
+    const values = [word, level === 7 ? '7–9' : level ?? '未收录'];
     if (includeCount) values.push(count);
     return values;
   })];
@@ -127,7 +128,7 @@ export function connectVocabulary(levelLabel, levelBadge) {
   }
 
   filter.addEventListener('change', renderDictionary);
-  bindExport('vocabulary', () => filteredWords, () => filter.value ? `HSK ${filter.value} 级词表` : 'HSK 全部词表', false);
+  bindExport('vocabulary', () => filteredWords, () => filter.value ? `HSK ${levelName(Number(filter.value))} 级词表` : 'HSK 全部词表', false);
   bindExport('analysis', () => analysisWords, () => '分词词表', true);
 
   return {
